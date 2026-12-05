@@ -286,4 +286,8 @@ simulado con velocidades ×1–×3600 y saltos de tiempo, panel de estado con la
 próxima evolución, **escenarios** que colocan a la criatura justo antes de
 cada rama, panel **debug** (feature `debug` del core) y el **Códice** con el
 árbol. Guarda la partida en `localStorage`. Las especies sin arte usan un
-marcador provisional del color de su atributo.
+núcleo digital provisional de 32×32: carcasa flotante, visor luminoso y
+esquinas abiertas de escaneo. Conserva el color del atributo y crece con
+la etapa; tiene reposo animado y expresiones de alegría, rechazo, sueño y
+ataque. Es un recurso visual procedural de la demo, reemplazado
+automáticamente por los PNG de cada especie cuando estén disponibles.

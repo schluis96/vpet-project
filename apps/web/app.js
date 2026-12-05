@@ -80,30 +80,66 @@ function spriteCanvas(name, pose, mode = "normal") {
   return c;
 }
 
-/// Arte provisional para especies aún sin dibujar: bloque del color de su
-/// atributo, tamaño según etapa. Se reemplaza solo al añadir los PNG.
+/// Núcleo de datos provisional: visor y esquinas de escaneo indican arte
+/// pendiente. Solo representación visual; se sustituye al añadir los PNG.
 function placeholder(name, pose) {
   const sp = S.species.find(s => s.name === name);
   const stage = S.stages.findIndex(st => st.name === sp.stage);
   const [main, shade] = { Protocol: [7, 8], Glitch: [9, 10], Firewall: [11, 12] }[sp.attribute];
   const g = Array.from({ length: 32 }, () => Array(32).fill(0));
-  const half = [5, 7, 9, 10, 11, 12][stage];
-  const top = 28 - half * 2 + (pose === "idle1" ? 1 : 0), bot = 27;
-  for (let y = top; y <= bot; y++) for (let x = 16 - half; x < 16 + half; x++) {
-    const corner = (y === top || y === bot) && (x === 16 - half || x === 15 + half);
-    if (corner) continue;
-    const edge = y === top || y === bot || x === 16 - half || x === 15 + half;
-    g[y][x] = edge ? 1 : (x > 16 + half / 3 || y > bot - 3 ? shade : main);
+  const dot = (x, y, c) => { if (x >= 0 && x < 32 && y >= 0 && y < 32) g[y][x] = c; };
+  const rect = (x, y, w, h, c) => {
+    for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) dot(i, j, c);
+  };
+  const half = [5, 6, 7, 8, 9, 10][stage];
+  const dx = pose === "attack" ? 2 : 0;
+  const bob = pose === "idle1" ? -1 : pose === "sleep" ? 1 : 0;
+  const left = 16 - half + dx, right = 15 + half + dx;
+  const top = 24 - half * 2 + bob, bottom = 23 + bob;
+
+  // Sombra fija y carcasa biselada: el núcleo levita sobre la base.
+  rect(11, 28, 10, 1, 3); rect(13, 29, 6, 1, 2);
+  for (let y = top; y <= bottom; y++) for (let x = left; x <= right; x++) {
+    const cut = Math.max(0, 2 - Math.min(y - top, bottom - y));
+    if (x < left + cut || x > right - cut) continue;
+    const edge = y === top || y === bottom || x === left + cut || x === right - cut;
+    dot(x, y, edge ? 1 : (x >= right - 2 || y >= bottom - 2 ? shade : 3));
   }
-  const ey = top + Math.max(3, Math.floor(half * 0.8));
-  const eye = (x, y) => { if (g[y]) g[y][x] = 1; };
-  for (const ex of [16 - Math.ceil(half / 2), 15 + Math.ceil(half / 2)]) {
-    if (pose === "sleep") { eye(ex - 1, ey + 1); eye(ex, ey + 1); }
-    else if (pose === "happy") { eye(ex, ey); eye(ex - 1, ey + 1); eye(ex + 1, ey + 1); }
-    else { eye(ex, ey); eye(ex, ey + 1); }
+  rect(left + 3, top + 1, half * 2 - 6, 1, main);
+  dot(left + 2, top + 2, 6);
+  rect(left + 1, top + 3, 1, Math.max(1, half - 3), main);
+
+  // Visor oscuro y ojos luminosos legibles incluso a escala ×2.
+  const ey = top + half - 1;
+  rect(left + 2, ey - 1, half * 2 - 4, 5, 1);
+  for (const ex of [16 + dx - 3, 16 + dx + 2]) {
+    if (pose === "sleep") rect(ex - 1, ey + 2, 3, 1, shade);
+    else if (pose === "happy") {
+      dot(ex, ey, 6); dot(ex - 1, ey + 1, main); dot(ex + 1, ey + 1, main);
+    } else {
+      rect(ex, ey, 2, 3, pose === "refuse" ? 14 : 6);
+      if (pose === "refuse" || pose === "attack") dot(ex + (ex < 16 + dx ? 0 : 1), ey, 1);
+    }
   }
-  if (pose === "refuse") { g[top - 3][24] = g[top - 1][24] = g[top - 2][25] = g[top - 3][26] = g[top - 1][26] = 14; }
-  for (let x = 16 - half + 2; x < 16 + half - 2; x++) g[30][x] = 2;
+  // Tres contactos inferiores recuerdan un chip todavía sin compilar.
+  for (const x of [13, 16, 19]) dot(x + dx, bottom - 1, main);
+
+  // Esquinas abiertas de escaneo: lenguaje visual de «provisional».
+  for (const side of [-1, 1]) {
+    const x = side < 0 ? left - 3 : right + 3;
+    const inward = -side;
+    for (const y of [top - 2, bottom + 2]) {
+      rect(Math.min(x, x + inward * 2), y, 3, 1, shade);
+      dot(x, y + (y < top ? 1 : -1), main);
+    }
+  }
+  if (pose === "attack") {
+    rect(2, ey, 4, 1, main); rect(4, ey + 3, 3, 1, shade);
+    dot(29, ey - 1, 6); rect(28, ey, 3, 1, main); dot(29, ey + 1, 6);
+  }
+  if (pose === "sleep") {
+    rect(25, 3, 3, 1, 5); dot(26, 4, 5); rect(25, 5, 3, 1, 5);
+  }
   return g.flat().map(v => v.toString(16)).join("");
 }
 
