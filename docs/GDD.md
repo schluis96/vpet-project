@@ -76,8 +76,9 @@ forma cabezona de extremidades cortas; **Core** consolida anatomía y función I
 o mitológicas complejas.
 
 Árbol ilustrado con los sprites de juego, la descripción de cada nivel y los
-requisitos de todas las rutas: [`docs/art/arbol-evolutivo.html`](art/arbol-evolutivo.html)
-(generado con `make evolution-tree` a partir de `vpet_static`).
+requisitos de todas las rutas: https://schluis96.github.io/vpet-project/arbol/
+(fuente generada: [`docs/art/arbol-evolutivo.html`](art/arbol-evolutivo.html),
+con `make evolution-tree` a partir de `vpet_static`).
 
 ```mermaid
 graph LR
