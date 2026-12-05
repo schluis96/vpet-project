@@ -1,0 +1,145 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Copyright (C) 2026 Luis Segura Chillaron. Términos adicionales de atribución en NOTICE. -->
+<html lang="es"><head><title>Árbol ilustrado V-Pet</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { color-scheme: light dark; --foreground:light-dark(#19202e,#ecedf2); --muted-foreground:light-dark(#535d6d,#afb6c5); --border:light-dark(#cbd0d9,#454c5a); --card:light-dark(#f3f4f6,#242933); --primary:light-dark(#314aa1,#a5baff); --radius:12px; --font-sans:system-ui,sans-serif; }
+body { margin:0; color:var(--foreground); font-family:var(--font-sans); }
+#vpet-tree { width:100%; }
+#vpet-tree p { line-height:1.5; }
+#vpet-tree .toolbar { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:16px; }
+#vpet-tree button, #vpet-tree select { font:inherit; color:inherit; }
+#vpet-tree .chart { position:relative; }
+#vpet-tree .stage { position:relative; padding-top:26px; padding-bottom:60px; }
+#vpet-tree .stage:last-child { padding-bottom:12px; }
+#vpet-tree .stage-label { color:var(--muted-foreground); margin:0 0 10px; font-size:12px; }
+#vpet-tree .nodes { display:flex; justify-content:space-around; gap:5px; }
+#vpet-tree .node { width:18%; max-width:142px; padding:0; border:0; background:transparent; text-align:center; cursor:pointer; }
+#vpet-tree .node svg { display:block; width:100%; height:104px; border-radius:var(--radius); }
+#vpet-tree .node strong { display:block; font-size:14px; margin-top:5px; overflow-wrap:anywhere; }
+#vpet-tree .node small { display:block; font-size:11px; color:var(--muted-foreground); }
+#vpet-tree .node[aria-pressed=true] strong { text-decoration:underline; text-underline-offset:5px; }
+#vpet-tree .links { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
+#vpet-tree .links path { fill:none; stroke:var(--border); stroke-width:1.5; }
+#vpet-tree .links path.active { stroke:var(--primary); stroke-width:3; }
+#vpet-tree .links text { fill:var(--foreground); font-size:11px; paint-order:stroke; stroke:var(--card); stroke-width:4px; stroke-linejoin:round; }
+#vpet-tree .legend { color:var(--muted-foreground); font-size:13px; }
+#vpet-tree .routes { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)); gap:12px 24px; }
+#vpet-tree .route { border-top:1px solid var(--border); padding-top:10px; line-height:1.45; }
+#vpet-tree .route b { display:block; }
+#vpet-tree .route span { color:var(--muted-foreground); font-size:13px; }
+#vpet-tree footer { margin-top:24px; font-size:12px; color:var(--muted-foreground); }
+@media(max-width:480px) { #vpet-tree .node svg { height:68px; } #vpet-tree .node strong { font-size:11px; } #vpet-tree .node small { font-size:10px; } }
+</style>
+</head><body><div id="vpet-tree">
+  <div class="toolbar"><label>Rutas de <select id="species-filter"><option value="">Todas las especies</option></select></label><button id="reset-tree" type="button">Ver todo</button></div>
+  <div class="chart" aria-label="Árbol evolutivo completo de V-Pet"><svg class="links" aria-hidden="true"></svg><div id="stages"></div></div>
+  <p class="legend">Iconos conceptuales · Protocol: cian · Firewall: ámbar · Glitch: magenta. Selecciona una criatura para destacar sus rutas de entrada y salida.</p>
+  <p>Los tiempos cuentan desde la entrada en cada etapa. Errores y entrenamientos son de la etapa actual; combates y porcentaje de victorias se acumulan durante toda la vida. Entrenamiento alto: <b id="training-high"></b> éxitos.</p>
+  <p>Se aplica la primera regla que se cumple, en el orden indicado para cada origen. Null tiene prioridad en Proto; Titan tiene prioridad sobre Zero desde Wraith. En Core y Alpha, si termina la ventana sin cumplir los requisitos, la evolución queda bloqueada. Solo se evoluciona despierto.</p>
+  <h3 id="routes-heading">Requisitos de todas las rutas</h3>
+  <div class="routes" id="routes" aria-live="polite"></div>
+  <p id="status" role="status"></p>
+  <footer>© 2026 Luis Segura Chillaron · Arte y documentación: CC BY-SA 4.0 · Código: AGPL-3.0-or-later. Términos adicionales en NOTICE. Conceptos pendientes de adaptar a sprites 32×32.</footer>
+</div>
+<script>
+(() => {
+  'use strict';
+  const S = {"edges":[{"from":"Bit0","req":{"max_mistakes":255,"max_training":"High","min_battles":0,"min_mistakes":0,"min_training":"None","min_win_pct":0},"to":"Glint","unconditional":true},{"from":"Glint","req":{"max_mistakes":1,"max_training":"High","min_battles":0,"min_mistakes":0,"min_training":"None","min_win_pct":0},"to":"Vex","unconditional":false},{"from":"Glint","req":{"max_mistakes":255,"max_training":"High","min_battles":0,"min_mistakes":2,"min_training":"None","min_win_pct":0},"to":"Mire","unconditional":false},{"from":"Vex","req":{"max_mistakes":255,"max_training":"High","min_battles":0,"min_mistakes":4,"min_training":"None","min_win_pct":0},"to":"Null","unconditional":false},{"from":"Vex","req":{"max_mistakes":255,"max_training":"None","min_battles":0,"min_mistakes":0,"min_training":"None","min_win_pct":0},"to":"Null","unconditional":false},{"from":"Vex","req":{"max_mistakes":1,"max_training":"High","min_battles":0,"min_mistakes":0,"min_training":"High","min_win_pct":0},"to":"Aegis","unconditional":false},{"from":"Vex","req":{"max_mistakes":255,"max_training":"High","min_battles":0,"min_mistakes":0,"min_training":"None","min_win_pct":0},"to":"Krait","unconditional":true},{"from":"Mire","req":{"max_mistakes":255,"max_training":"High","min_battles":0,"min_mistakes":4,"min_training":"None","min_win_pct":0},"to":"Null","unconditional":false},{"from":"Mire","req":{"max_mistakes":255,"max_training":"None","min_battles":0,"min_mistakes":0,"min_training":"None","min_win_pct":0},"to":"Null","unconditional":false},{"from":"Mire","req":{"max_mistakes":2,"max_training":"High","min_battles":0,"min_mistakes":0,"min_training":"High","min_win_pct":0},"to":"Bastion","unconditional":false},{"from":"Mire","req":{"max_mistakes":255,"max_training":"High","min_battles":0,"min_mistakes":0,"min_training":"None","min_win_pct":0},"to":"Wraith","unconditional":true},{"from":"Aegis","req":{"max_mistakes":2,"max_training":"High","min_battles":15,"min_mistakes":0,"min_training":"None","min_win_pct":60},"to":"Sovereign","unconditional":false},{"from":"Krait","req":{"max_mistakes":2,"max_training":"High","min_battles":15,"min_mistakes":0,"min_training":"None","min_win_pct":60},"to":"Sovereign","unconditional":false},{"from":"Bastion","req":{"max_mistakes":255,"max_training":"High","min_battles":15,"min_mistakes":0,"min_training":"High","min_win_pct":60},"to":"Titan","unconditional":false},{"from":"Wraith","req":{"max_mistakes":255,"max_training":"High","min_battles":15,"min_mistakes":0,"min_training":"High","min_win_pct":60},"to":"Titan","unconditional":false},{"from":"Wraith","req":{"max_mistakes":255,"max_training":"High","min_battles":15,"min_mistakes":0,"min_training":"None","min_win_pct":70},"to":"Zero","unconditional":false},{"from":"Null","req":{"max_mistakes":255,"max_training":"High","min_battles":15,"min_mistakes":0,"min_training":"None","min_win_pct":70},"to":"Zero","unconditional":false},{"from":"Sovereign","req":{"max_mistakes":1,"max_training":"High","min_battles":30,"min_mistakes":0,"min_training":"None","min_win_pct":80},"to":"Archon","unconditional":false},{"from":"Titan","req":{"max_mistakes":0,"max_training":"High","min_battles":30,"min_mistakes":0,"min_training":"None","min_win_pct":80},"to":"Singularity","unconditional":false},{"from":"Titan","req":{"max_mistakes":1,"max_training":"High","min_battles":30,"min_mistakes":0,"min_training":"None","min_win_pct":80},"to":"Archon","unconditional":false},{"from":"Zero","req":{"max_mistakes":1,"max_training":"High","min_battles":30,"min_mistakes":0,"min_training":"None","min_win_pct":80},"to":"Singularity","unconditional":false}],"palette":["#000000","#0b0d17","#1b2038","#2e3a66","#4a5a8c","#8a9bc4","#e8f1ff","#00e5ff","#0077a8","#ff2bd6","#8a1a8f","#ffb000","#a35a00","#39ff14","#ff3b3b","#fff275"],"screen_bg":2,"species":[{"atk":1,"attribute":"Protocol","has_art":true,"hp":2,"index":0,"lore":"Un bloque de datos recién instanciado. Late a la espera de su primera compilación.","name":"Bit0","spd":1,"stage":"Bit","weight":1},{"atk":1,"attribute":"Protocol","has_art":true,"hp":4,"index":1,"lore":"Chispa de proceso inestable. Brilla más cuanto mejor la atienden.","name":"Glint","spd":2,"stage":"Spark","weight":5},{"atk":3,"attribute":"Protocol","has_art":false,"hp":10,"index":2,"lore":"Protocolo joven y disciplinado. Responde bien a la rutina.","name":"Vex","spd":4,"stage":"Proto","weight":10},{"atk":3,"attribute":"Glitch","has_art":false,"hp":12,"index":3,"lore":"Fragmento de código con errores acumulados. Terco, pero resistente.","name":"Mire","spd":2,"stage":"Proto","weight":12},{"atk":5,"attribute":"Firewall","has_art":false,"hp":18,"index":4,"lore":"Cortafuegos ejemplar. Nace de un cuidado impecable y mucho entrenamiento.","name":"Aegis","spd":5,"stage":"Core","weight":20},{"atk":6,"attribute":"Protocol","has_art":false,"hp":16,"index":5,"lore":"Protocolo ágil y mordaz. Rápido en combate, algo descuidado.","name":"Krait","spd":6,"stage":"Core","weight":18},{"atk":5,"attribute":"Firewall","has_art":false,"hp":22,"index":6,"lore":"Muralla de datos forjada a base de esfuerzo pese a un mal comienzo.","name":"Bastion","spd":3,"stage":"Core","weight":25},{"atk":6,"attribute":"Glitch","has_art":false,"hp":16,"index":7,"lore":"Proceso fantasma que vaga entre fallos. Impredecible en combate.","name":"Wraith","spd":6,"stage":"Core","weight":18},{"atk":5,"attribute":"Glitch","has_art":false,"hp":14,"index":8,"lore":"Puntero a la nada. Surge del abandono, pero el combate puede redimirlo.","name":"Null","spd":5,"stage":"Core","weight":15},{"atk":8,"attribute":"Protocol","has_art":false,"hp":26,"index":9,"lore":"Protocolo soberano. Dirige el tráfico de su sector con autoridad.","name":"Sovereign","spd":7,"stage":"Alpha","weight":30},{"atk":8,"attribute":"Firewall","has_art":false,"hp":30,"index":10,"lore":"Coloso blindado. Su disciplina de entrenamiento es legendaria.","name":"Titan","spd":5,"stage":"Alpha","weight":40},{"atk":9,"attribute":"Glitch","has_art":false,"hp":24,"index":11,"lore":"Glitch perfecto, nacido de victorias sin piedad.","name":"Zero","spd":8,"stage":"Alpha","weight":25},{"atk":11,"attribute":"Protocol","has_art":false,"hp":34,"index":12,"lore":"Arquitecto supremo de la red. Pocas criaturas llegan tan lejos.","name":"Archon","spd":9,"stage":"Apex","weight":40},{"atk":12,"attribute":"Glitch","has_art":false,"hp":32,"index":13,"lore":"El punto donde el error se vuelve infinito. La forma definitiva del glitch.","name":"Singularity","spd":10,"stage":"Apex","weight":35}],"stages":[{"bedtime":null,"evolve_max":600,"evolve_min":600,"evolve_random":false,"max_dwell":null,"name":"Bit"},{"bedtime":20,"evolve_max":7200,"evolve_min":3600,"evolve_random":true,"max_dwell":null,"name":"Spark"},{"bedtime":21,"evolve_max":86400,"evolve_min":86400,"evolve_random":false,"max_dwell":null,"name":"Proto"},{"bedtime":22,"evolve_max":172800,"evolve_min":129600,"evolve_random":false,"max_dwell":345600,"name":"Core"},{"bedtime":23,"evolve_max":259200,"evolve_min":172800,"evolve_random":false,"max_dwell":345600,"name":"Alpha"},{"bedtime":23,"evolve_max":0,"evolve_min":null,"evolve_random":false,"max_dwell":432000,"name":"Apex"}],"training_high":8,"training_medium":3,"wake_hour":8};
+  const root = document.getElementById('vpet-tree');
+  const $ = id => root.querySelector('#' + id);
+  const sheets = ['', 'formas-01.png', 'formas-02.png'];
+  // Ventanas sobre las láminas originales: únicamente presentación del arte.
+  const crops = {
+    Bit0:[1,35,90,265,300], Glint:[1,310,95,275,300], Vex:[1,605,55,455,340], Mire:[1,1080,80,440,320],
+    Aegis:[1,20,460,420,470], Krait:[1,445,460,430,470], Bastion:[1,880,470,645,460],
+    Wraith:[2,20,75,510,340], Null:[2,540,80,480,335], Zero:[2,1040,80,480,335],
+    Sovereign:[2,15,480,320,425], Titan:[2,340,480,355,425], Archon:[2,700,480,390,425], Singularity:[2,1100,480,420,425]
+  };
+  const groups = [];
+  S.edges.forEach((edge, index) => {
+    let g = groups.find(g => g.from === edge.from && g.to === edge.to);
+    if (!g) { g = {from:edge.from,to:edge.to,edges:[],id:groups.length+1}; groups.push(g); }
+    g.edges.push({...edge,index});
+  });
+  const stages = S.stages.map(st => ({...st, species:S.species.filter(s => s.stage === st.name)}));
+  const duration = seconds => seconds < 3600 ? `${seconds / 60} min` : `${seconds / 3600} h`;
+  function timing(stage) {
+    if (stage.evolve_min == null) return 'Etapa final';
+    const time = stage.evolve_min === stage.evolve_max ? duration(stage.evolve_min) : `${duration(stage.evolve_min)}–${duration(stage.evolve_max)}`;
+    if (stage.name === 'Bit') return `${time} o completar compilación con B (5 pulsaciones)`;
+    return time + (stage.evolve_random ? ' · momento aleatorio' : stage.evolve_min !== stage.evolve_max ? ' · comprobación cada minuto' : '');
+  }
+  function requirements(e) {
+    if(e.from === 'Bit0') return 'Completar el tiempo o la compilación inicial';
+    if(e.unconditional) return 'En cualquier otro caso (si no se cumple ninguna regla anterior)';
+    const r=e.req, parts=[];
+    if(r.min_mistakes > 0) parts.push(`≥ ${r.min_mistakes} errores`);
+    if(r.max_mistakes < 255) parts.push(`≤ ${r.max_mistakes} errores`);
+    if(r.max_training === 'None') parts.push('0 entrenamientos');
+    if(r.min_training === 'High') parts.push(`≥ ${S.training_high} entrenamientos`);
+    if(r.min_battles) parts.push(`≥ ${r.min_battles} combates`);
+    if(r.min_win_pct) parts.push(`≥ ${r.min_win_pct} % victorias`);
+    return parts.join(' + ');
+  }
+  $('training-high').textContent=S.training_high;
+  for(const species of S.species) {
+    const option=document.createElement('option'); option.value=species.name; option.textContent=species.name; $('species-filter').append(option);
+  }
+  for(const stage of stages) {
+    const section=document.createElement('section'); section.className='stage';
+    const label=document.createElement('p'); label.className='stage-label'; label.textContent=`${stage.name.toUpperCase()} → ${timing(stage)}`; section.append(label);
+    const nodes=document.createElement('div'); nodes.className='nodes';
+    for(const s of stage.species) {
+      const [sheet,x,y,width,height]=crops[s.name];
+      const button=document.createElement('button'); button.className='node'; button.type='button'; button.dataset.species=s.name; button.setAttribute('aria-pressed','false');
+      button.innerHTML=`<svg viewBox="${x} ${y} ${width} ${height}" role="img" aria-label="Concepto de ${s.name}"><defs><clipPath id="crop-${s.name}"><rect x="${x}" y="${y}" width="${width}" height="${height}" /></clipPath></defs><image href="${sheets[sheet]}" width="1536" height="1024" clip-path="url(#crop-${s.name})" /></svg><strong>${s.name}</strong><small>${s.attribute}</small>`;
+      button.addEventListener('click',()=>select(s.name)); nodes.append(button);
+    }
+    section.append(nodes); $('stages').append(section);
+  }
+  let selected='';
+  function select(name) {
+    selected=name; $('species-filter').value=name;
+    root.querySelectorAll('.node').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.species===name)));
+    $('routes-heading').textContent=name ? `Rutas de ${name}` : 'Requisitos de todas las rutas';
+    $('routes').replaceChildren();
+    const visible=groups.filter(g=>!name||g.from===name||g.to===name);
+    for(const g of visible) {
+      const row=document.createElement('div'); row.className='route';
+      const heading=document.createElement('b'); heading.textContent=`${g.id}. ${g.from} → ${g.to}`;
+      const req=document.createElement('div'); req.textContent=g.edges.map(requirements).join(' O ');
+      const note=document.createElement('span');
+      const from=S.species.find(s=>s.name===g.from); const stage=stages.find(st=>st.name===from.stage);
+      const earlier=groups.filter(other=>other.from===g.from&&other.edges[0].index<g.edges[0].index);
+      note.textContent=timing(stage)+(earlier.length ? ` · Solo si no se cumple antes: ${earlier.map(e=>e.to).join(', ')}.` : ' · Primera opción de este origen.');
+      row.append(heading,req,note); $('routes').append(row);
+    }
+    $('status').textContent=`${S.species.length} especies · ${groups.length} rutas · ${S.edges.length} reglas del core`;
+    draw();
+  }
+  function draw() {
+    const chart=root.querySelector('.chart'); const bounds=chart.getBoundingClientRect(); const svg=root.querySelector('.links'); svg.replaceChildren();
+    const ns='http://www.w3.org/2000/svg';
+    const defs=document.createElementNS(ns,'defs'); const marker=document.createElementNS(ns,'marker');
+    marker.id='vpet-arrow'; marker.setAttribute('viewBox','0 0 10 10'); marker.setAttribute('refX','9'); marker.setAttribute('refY','5'); marker.setAttribute('markerWidth','5'); marker.setAttribute('markerHeight','5'); marker.setAttribute('orient','auto-start-reverse');
+    const arrow=document.createElementNS(ns,'polygon'); arrow.setAttribute('points','0,0 10,5 0,10'); arrow.setAttribute('fill','var(--border)'); marker.append(arrow); defs.append(marker); svg.append(defs);
+    groups.forEach(g=>{
+      const from=root.querySelector(`[data-species="${g.from}"]`).getBoundingClientRect(); const to=root.querySelector(`[data-species="${g.to}"]`).getBoundingClientRect();
+      const x1=from.x+from.width/2-bounds.x, y1=from.bottom-bounds.y+4, x2=to.x+to.width/2-bounds.x, y2=to.y-bounds.y-5, mid=(y1+y2)/2;
+      const path=document.createElementNS(ns,'path'); path.setAttribute('d',`M${x1},${y1} C${x1},${mid} ${x2},${mid} ${x2},${y2}`); path.setAttribute('marker-end','url(#vpet-arrow)');
+      if(selected&&(g.from===selected||g.to===selected)) path.classList.add('active');
+      svg.append(path);
+      // Número de ruta junto al punto medio; los requisitos completos están debajo.
+      if(!selected||g.from===selected||g.to===selected) {
+        const text=document.createElementNS(ns,'text'); text.setAttribute('x',(x1+x2)/2+4); text.setAttribute('y',mid-4); text.textContent=g.id; svg.append(text);
+      }
+    });
+  }
+  $('species-filter').addEventListener('change',e=>select(e.target.value)); $('reset-tree').addEventListener('click',()=>select(''));
+  new ResizeObserver(draw).observe(root.querySelector('.chart')); select('');
+})();
+</script>
+</body></html>

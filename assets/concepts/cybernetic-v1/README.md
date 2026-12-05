@@ -8,6 +8,19 @@ Generadas con `image_gen` integrada; los prompts exactos están en [PROMPTS.md](
 
 ## Láminas
 
+[Abrir árbol ilustrado con requisitos de evolución](arbol.html).
+Incluye las 14 especies, las 19 rutas y las 21 reglas, conservando su prioridad.
+Seleccionar una especie destaca las rutas de entrada y salida y filtra sus requisitos.
+Los iconos son ventanas sobre estas láminas, no sprites nuevos.
+
+El árbol se genera con `make concept-tree`, íntegramente en Docker. Lee
+`vpet_static()` del WASM recién compilado: especies, etapas, tiempos, umbrales
+y condiciones proceden del core. La presentación no evalúa evoluciones.
+`arbol.html` es generado; su fuente es `tools/concept-tree/tree.html`.
+También se crea una copia autocontenida en `output/arbol-conceptos.html` para
+visualizarla sin servidor. Los tiempos se cuentan desde la entrada en cada etapa;
+el atajo de cinco pulsaciones B de Bit0 se documenta como en el GDD §4.1.
+
 ![Formas iniciales y defensivas](formas-01.png)
 
 ![Formas corruptas y superiores](formas-02.png)
