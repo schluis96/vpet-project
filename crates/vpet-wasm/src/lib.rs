@@ -134,6 +134,9 @@ pub fn static_json() -> String {
             let p = st.params();
             json!({
                 "name": st.name(),
+                "level": st.level(),
+                "title": st.title(),
+                "description": st.description(),
                 "evolve_min": p.evolve_min,
                 "evolve_max": p.evolve_max,
                 "evolve_random": p.evolve_random,
@@ -307,6 +310,9 @@ mod tests {
         assert_eq!(v["palette"].as_array().unwrap().len(), 16);
         assert_eq!(v["sprites"]["Glint"]["idle0"].as_str().unwrap().len(), 1024);
         assert!(v["sprites"].get("Vex").is_none());
+        assert_eq!(v["stages"][2]["name"], "Proto");
+        assert_eq!(v["stages"][2]["level"], 3);
+        assert_eq!(v["stages"][2]["title"], "Prototipo");
     }
 
     #[test]

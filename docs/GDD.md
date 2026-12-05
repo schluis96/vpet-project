@@ -50,6 +50,25 @@ Nivel de entrenamiento (por etapa): **Ninguno** 0 · **Bajo** 1–2 · **Medio**
 
 ## 4. Árbol evolutivo (14 entidades, 6 etapas)
 
+### 4.0 Niveles (nombres oficiales)
+
+Los niveles **solo** tienen estos nombres. Están definidos en el core
+(`Stage::level`, `Stage::name`, `Stage::title`, `Stage::description`) y todos
+los frontends los leen de ahí; no existen otras denominaciones (nada de
+"Bebé 1", "Niño", "Adulto"…).
+
+| Nivel | Nombre | Título | Descripción |
+|-------|--------|--------|-------------|
+| 1 | **Bit** | Semilla de datos | Un bloque de datos sin compilar. Aún no es un bicho: solo un fallo latente. |
+| 2 | **Spark** | Chispa | El fallo cobra vida. Frágil y hambriento: necesita atención constante. |
+| 3 | **Proto** | Prototipo | Primer prototipo estable. Su carácter depende de cómo se le cuidó al nacer. |
+| 4 | **Core** | Núcleo | Proceso consolidado. Empieza a combatir y a forjar su reputación. |
+| 5 | **Alpha** | Versión alfa | Casi definitivo. Solo los mejor cuidados y más curtidos llegan más lejos. |
+| 6 | **Apex** | Cumbre | La forma final del bicho. No evoluciona más. |
+
+En la UI se muestran como "Nivel 3 · Proto (Prototipo)" o, en la pantalla de
+128 px, "NV.3".
+
 ```mermaid
 graph LR
   Bit0 -->|10 min o compilar con B| Glint
