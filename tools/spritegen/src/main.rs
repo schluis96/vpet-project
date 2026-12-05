@@ -14,6 +14,9 @@
 //! - `import-txt <in.txt> <out.png>`  convierte una rejilla de texto
 //!   (`.` = transparente, `1`..`f` = índice de paleta) a PNG. Útil para
 //!   bocetar sprites a mano o desde scripts.
+//! - `import-sheet <hoja.png> <directorio> <tamaño>` separa seis poses RGBA
+//!   y las normaliza a 32×32 y a la paleta del proyecto.
+//! - `contact-sheet <out.png>` genera una lámina ×4 de todas las poses.
 
 use std::collections::BTreeMap;
 use std::fmt::Write as _;
@@ -22,6 +25,8 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use vpet_core::Species;
+
+mod sheet;
 
 const W: usize = 32;
 const H: usize = 32;
@@ -52,10 +57,18 @@ fn main() -> ExitCode {
     let result = match args.first().map(String::as_str) {
         Some("build") => build(false),
         Some("check") => build(true),
+        Some("contact-sheet") if args.len() == 2 => load_palette().and_then(|palette| {
+            load_sprites(&palette).and_then(|sprites| sheet::contact(Path::new(&args[1]), &palette, &sprites))
+        }),
         Some("import-txt") if args.len() == 3 => {
             import_txt(Path::new(&args[1]), Path::new(&args[2]))
         }
-        _ => Err("uso: spritegen build | check | import-txt <in.txt> <out.png>".into()),
+        Some("import-sheet") if args.len() == 4 => {
+            args[3].parse::<usize>().map_err(|e| e.to_string()).and_then(|size| {
+                load_palette().and_then(|palette| sheet::import(Path::new(&args[1]), Path::new(&args[2]), &palette, size))
+            })
+        }
+        _ => Err("uso: spritegen build | check | import-txt <in.txt> <out.png> | import-sheet <hoja.png> <directorio> <tamaño 1..28>".into()),
     };
     match result {
         Ok(()) => ExitCode::SUCCESS,
@@ -237,7 +250,12 @@ fn gen_rust(palette: &Palette, sprites: &[SpriteSrc]) -> String {
             sprite_ident(s)
         );
     }
-    o.push_str("        _ => None,\n    }\n}\n");
+    // Con el catálogo completo el comodín sería inalcanzable y produciría
+    // un warning (error en CI). Mantenerlo solo si quedan poses sin arte.
+    if sprites.len() < Species::ALL.len() * POSES.len() {
+        o.push_str("        _ => None,\n");
+    }
+    o.push_str("    }\n}\n");
     o
 }
 

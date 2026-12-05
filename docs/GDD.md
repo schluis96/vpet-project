@@ -50,6 +50,12 @@ Nivel de entrenamiento (por etapa): **Ninguno** 0 · **Bajo** 1–2 · **Medio**
 
 ## 4. Árbol evolutivo (14 entidades, 6 etapas)
 
+Correspondencia visual de las etapas: **Bit = Huevo**, **Spark = Bebé**,
+**Proto = Niño**, **Core = Adulto**, **Alpha = Perfecta**, **Apex = Suprema**.
+El huevo no tiene anatomía de criatura; el bebé es simple y pequeño; el niño
+mantiene cabeza grande y extremidades cortas. Las formas adultas consolidan
+su anatomía; perfecta y suprema aumentan el desarrollo mecánico y mitológico.
+
 ```mermaid
 graph LR
   Bit0 -->|10 min o compilar con B| Glint
@@ -241,9 +247,10 @@ Sigue siendo `no_std` y determinista: los comandos son una entrada más.
 
 - **Formato:** 32×32 píxeles, paleta indexada de 16 colores (4 bpp, 512 B por
   fotograma). Índice 0 = transparente. En la TFT 128×128 se dibujan a ×2.
-- **Tamaño de la criatura dentro del lienzo:** ~24 px de ancho (Bit0 ~18 px,
-  por ser la etapa inicial); el resto del lienzo queda para efectos
-  (chispas, zZz, ataques) y la sombra.
+- **Tamaño de la criatura dentro del lienzo:** dimensión máxima por etapa:
+  Bit y Spark 18 px, Proto 22 px, Core 24 px, Alpha 26 px y Apex 28 px.
+  Las seis poses de una especie comparten escala y línea de apoyo; dormir
+  reduce la altura sin agrandar el cuerpo. El resto queda transparente.
 - **Fondo de pantalla:** índice 2 (`SCREEN_BG`), nunca el 1: el índice 1 es
   el contorno de los sprites y debe contrastar con el fondo.
 - **Paleta** (`assets/palette.hex`): fondos azul noche (1–4), grises/blanco
@@ -257,7 +264,10 @@ Sigue siendo `no_std` y determinista: los comandos son una entrada más.
   `assets/svg/` y demo en `apps/sprite-demo/index.html`.
 - Las barras de progreso (compilación de Bit0), iconos de menú y textos los
   pinta el frontend a partir de `RenderState`; no forman parte del sprite.
-- **Estado:** dibujados Bit0 (idle0, idle1, happy) y Glint (6 poses). Faltan 12 especies.
+- **Estado:** las 14 especies tienen las seis poses (84 PNG). Bit0 se representa
+  como huevo cibernético y Glint como bebé; las demás siguen los conceptos de
+  reptiles, dinosaurios, máquinas y criaturas mitológicas vinculadas a IT.
+  La importación de hojas de referencia se documenta en `assets/sprites/ART.md`.
 
 ## 14. Códice ("DataDex")
 
@@ -285,9 +295,7 @@ Dispositivo jugable (pantalla 128×128 + botones A/B/C o teclas A/S/D), reloj
 simulado con velocidades ×1–×3600 y saltos de tiempo, panel de estado con la
 próxima evolución, **escenarios** que colocan a la criatura justo antes de
 cada rama, panel **debug** (feature `debug` del core) y el **Códice** con el
-árbol. Guarda la partida en `localStorage`. Las especies sin arte usan un
-núcleo digital provisional de 32×32: carcasa flotante, visor luminoso y
-esquinas abiertas de escaneo. Conserva el color del atributo y crece con
-la etapa; tiene reposo animado y expresiones de alegría, rechazo, sueño y
-ataque. Es un recurso visual procedural de la demo, reemplazado
-automáticamente por los PNG de cada especie cuando estén disponibles.
+árbol. Guarda la partida en `localStorage`. Todas las especies actuales usan
+sus sprites PNG a través de `vpet-sprites` y del WASM. El recurso procedural
+de emergencia permanece disponible para futuras especies sin arte, pero no
+se utiliza para ninguna de las 14 especies del catálogo actual.
