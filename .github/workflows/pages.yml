@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Publica la demo web (y la galería de sprites) en GitHub Pages en cada
+# cambio que entra en main. URL: https://schluis96.github.io/vpet-project/
+name: pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: make web (Docker)
+        run: make web
+      - name: Montar sitio
+        run: |
+          mkdir -p _site/sprites
+          cp apps/web/index.html apps/web/style.css apps/web/app.js apps/web/vpet_wasm.js _site/
+          cp apps/sprite-demo/index.html _site/sprites/index.html
+          cp LICENSE LICENSE-ASSETS NOTICE _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

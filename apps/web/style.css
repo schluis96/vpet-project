@@ -111,3 +111,4 @@ h3 { margin: 16px 0 8px; font-size: 12px; letter-spacing: .12em; text-transform:
 @media (max-width: 520px) { .side { min-width: 0; } }
 .credits { margin-top: 32px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
 .credits a { color: var(--cyan); }
+.head a { color: var(--cyan); }

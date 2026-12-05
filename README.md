@@ -13,6 +13,12 @@ Diseño completo en [`docs/GDD.md`](docs/GDD.md). Guía de desarrollo en
 
 ## Probarlo
 
+**Demo online:** https://schluis96.github.io/vpet-project/ (se publica sola
+en cada cambio de `main`) · galería de sprites:
+https://schluis96.github.io/vpet-project/sprites/
+
+En local:
+
 Todo el toolchain corre en Docker; no hace falta instalar Rust.
 
 ```sh
