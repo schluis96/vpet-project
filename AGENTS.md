@@ -108,6 +108,11 @@ Si hace falta una herramienta nueva, añádela al Dockerfile.
   a mano `generated.rs`, `assets/svg/` ni `apps/sprite-demo/`.
   `spritegen import-txt` convierte rejillas de texto a PNG para bocetar.
 - Mantén `RenderState` ligero y `Copy`: sin `Vec`, `String` ni referencias.
+- **Nombres de nivel = core.** Los 6 niveles se llaman Bit, Spark, Proto,
+  Core, Alpha y Apex (niveles 1–6), con título y descripción en
+  `Stage::{level,name,title,description}` (GDD §4.0). Ningún frontend, arte ni
+  documento inventa otros nombres ("Bebé 1", "Niño", "Adulto"…): se leen
+  del core (en la web, `S.stages` vía `vpet_static`).
 - **Reglas de evolución = datos.** Cambiar el árbol es editar `EDGES` en
   `evolution.rs` (el orden importa: gana la primera arista que se cumple). El
   Códice y la web leen esa misma tabla; nunca dupliques reglas en el frontend
