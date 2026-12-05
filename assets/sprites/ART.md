@@ -6,14 +6,14 @@
 
 ## Etapas y lectura visual
 
-| Etapa | Forma | Dimensión máxima |
+| Nivel | Lectura visual | Dimensión máxima |
 |---|---|---|
-| Bit | Huevo sin rostro ni extremidades | 18 px |
-| Spark | Bebé pequeño y simple | 18 px |
-| Proto | Niño cabezón, cuerpo y extremidades cortos | 22 px |
-| Core | Adulto con anatomía y función IT definidas | 24 px |
-| Alpha | Perfecta, maquinaria y volumen desarrollados | 26 px |
-| Apex | Suprema, silueta dracónica o mitológica compleja | 28 px |
+| Bit | Huevo de datos sin rostro ni extremidades | 18 px |
+| Spark | Cría diminuta y simple | 18 px |
+| Proto | Forma cabezona, cuerpo y extremidades cortos | 22 px |
+| Core | Anatomía y función IT definidas | 24 px |
+| Alpha | Maquinaria y volumen desarrollados | 26 px |
+| Apex | Silueta dracónica o mitológica compleja | 28 px |
 
 ## Pipeline
 
