@@ -1,10 +1,13 @@
-# V-Pet — Game Design Document
+# Bichos — Game Design Document
 
 > © 2026 Luis Segura Chillaron · CC BY-SA 4.0 (ver `NOTICE`).
 
-> Mascota virtual de estética digital/cyberpunk, inspirada **mecánicamente** en
-> las mascotas virtuales de bolsillo de los 90 (cuidar, entrenar, combatir,
-> evolucionar). Todo el arte, los nombres y el árbol evolutivo son originales.
+> **Bichos** — *bug* = bicho = fallo informático. Cada criatura es un fallo
+> vivo que nace en el sistema, se alimenta de datos, se corrompe si se le
+> descuida y evoluciona según cómo se le cuide. Estética digital/cyberpunk,
+> inspirada **mecánicamente** en las mascotas virtuales de bolsillo de los 90
+> (cuidar, entrenar, combatir, evolucionar). Todo el arte, los nombres y el
+> árbol evolutivo son originales.
 
 Fuente de verdad del balance: `crates/vpet-core/src/config.rs` y
 `crates/vpet-core/src/species.rs` (`Stage::params`). Si cambias un número
