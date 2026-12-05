@@ -281,7 +281,8 @@ function cells(n, filled, color, P, y) {
   }
 }
 function drawStatus(rs, st, P) {
-  textC(rs.species, 16, P[7]);
+  const lv = S.stages.find(st => st.name === rs.stage);
+  textC(`${rs.species} NV.${lv.level}`, 16, P[7]);
   const page = st.page;
   if (page === "AgeWeight") {
     text("EDAD", 18, 32, P[5]); text(`${rs.age_days} D`, 18, 40, P[6], 3);
@@ -389,6 +390,9 @@ function windowText(stageName) {
   return `entre ${fmtHours(st.evolve_min)} y ${fmtHours(st.evolve_max)} (cada minuto)`;
 }
 const speciesInfo = name => S.species.find(s => s.name === name);
+/// Nombres de nivel: SIEMPRE los del core (Stage::level/name/title).
+const stageInfo = name => S.stages.find(s => s.name === name);
+const stageLabel = name => { const st = stageInfo(name); return `Nivel ${st.level} · ${st.name} (${st.title})`; };
 const isDiscovered = name => app.codex.nodes[speciesInfo(name).index] === "Discovered";
 
 /// Aristas agrupadas por par from→to (Null tiene dos reglas alternativas).
@@ -417,7 +421,7 @@ function renderStats() {
   const flags = [rs.asleep && "durmiendo", !rs.lights_on && "luces off", rs.infected && "infectado",
     rs.ping && "ping", tag(rs.screen) === "Dead" && "muerto"].filter(Boolean);
   const rows = [
-    ["Especie", `${rs.species} · ${rs.stage}`], ["Vida nº", rs.generation],
+    ["Especie", rs.species], ["Nivel", stageLabel(rs.stage)], ["Vida nº", rs.generation],
     ["Energía", `${rs.energy}/4`], ["Estabilidad", `${rs.stability}/4`], ["Caché", `${rs.cache}/4`],
     ["Peso", `${rs.weight_mb} MB`], ["Combates", `${rs.wins}/${rs.battles} (${rs.win_rate} %)`],
     ["Entrenos (etapa)", rs.stage_trainings], ["Errores (etapa)", rs.stage_mistakes],
@@ -488,7 +492,7 @@ function renderCodex() {
   tree.querySelectorAll(".node,.col-title").forEach(e => e.remove());
   S.stages.forEach((st, i) => {
     const t = document.createElement("div");
-    t.className = "col-title"; t.style.left = `${16 + i * COLW - 8}px`; t.textContent = st.name;
+    t.className = "col-title"; t.style.left = `${16 + i * COLW - 8}px`; t.textContent = `Nv.${st.level} ${st.name}`; t.title = `${st.title}: ${st.description}`;
     tree.appendChild(t);
   });
   for (const sp of S.species) {
@@ -535,7 +539,7 @@ function renderDetail() {
 
   let html = `<div class="hero"><div id="detail-cv"></div><div>
     <h4>${disc ? esc(name) : "???"}</h4>
-    <span class="chip">${sp.stage}</span>${disc ? `<span class="chip ${sp.attribute}">${sp.attribute}</span>` : ""}
+    <span class="chip" title="${esc(stageInfo(sp.stage).description)}">${esc(stageLabel(sp.stage))}</span>${disc ? `<span class="chip ${sp.attribute}">${sp.attribute}</span>` : ""}
     ${disc && !sp.has_art ? `<span class="chip" style="color:var(--amber)">arte provisional</span>` : ""}
     ${app.codex.current === name ? `<div class="ok" style="margin-top:6px">● criatura actual</div>` : ""}
   </div></div>`;

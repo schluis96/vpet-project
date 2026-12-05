@@ -51,6 +51,51 @@ impl Stage {
         Stage::Apex,
     ];
 
+    /// Número de nivel que ve el jugador (1..=6).
+    pub const fn level(self) -> u8 {
+        self as u8 + 1
+    }
+
+    /// Etapa de un nivel (1..=6).
+    pub fn from_level(level: u8) -> Option<Stage> {
+        Stage::ALL.get(level.checked_sub(1)? as usize).copied()
+    }
+
+    /// Título descriptivo del nivel (español), para Status/Códice.
+    pub const fn title(self) -> &'static str {
+        match self {
+            Stage::Bit => "Semilla de datos",
+            Stage::Spark => "Chispa",
+            Stage::Proto => "Prototipo",
+            Stage::Core => "Núcleo",
+            Stage::Alpha => "Versión alfa",
+            Stage::Apex => "Cumbre",
+        }
+    }
+
+    /// Descripción breve del nivel.
+    pub const fn description(self) -> &'static str {
+        match self {
+            Stage::Bit => {
+                "Un bloque de datos sin compilar. Aún no es un bicho: solo un fallo latente."
+            }
+            Stage::Spark => {
+                "El fallo cobra vida. Frágil y hambriento: necesita atención constante."
+            }
+            Stage::Proto => {
+                "Primer prototipo estable. Su carácter depende de cómo se le cuidó al nacer."
+            }
+            Stage::Core => "Proceso consolidado. Empieza a combatir y a forjar su reputación.",
+            Stage::Alpha => {
+                "Casi definitivo. Solo los mejor cuidados y más curtidos llegan más lejos."
+            }
+            Stage::Apex => "La forma final del bicho. No evoluciona más.",
+        }
+    }
+
+    /// Nombre oficial del nivel. Es el **único** nombre de nivel del juego:
+    /// los frontends no deben inventar otros (p. ej. "Bebé 1", "Niño",
+    /// "Adulto"); usan `name`, `level` y `title`.
     pub const fn name(self) -> &'static str {
         match self {
             Stage::Bit => "Bit",
@@ -394,6 +439,17 @@ mod tests {
                 assert_eq!(s.stage(), stage);
             }
         }
+    }
+
+    #[test]
+    fn levels_are_one_to_six_in_order() {
+        for (i, st) in Stage::ALL.iter().enumerate() {
+            assert_eq!(st.level() as usize, i + 1);
+            assert_eq!(Stage::from_level(st.level()), Some(*st));
+            assert!(!st.title().is_empty() && !st.description().is_empty());
+        }
+        assert_eq!(Stage::from_level(0), None);
+        assert_eq!(Stage::from_level(7), None);
     }
 
     #[test]
