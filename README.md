@@ -1,7 +1,11 @@
-# V-Pet
+# Bichos
 
-Mascota virtual de estética digital/cyberpunk, inspirada mecánicamente en las
-mascotas virtuales de bolsillo de los 90: cuida, entrena, combate y descubre
+> *Bug* = bicho = fallo informático.
+
+Cría tu propio **bicho**: un fallo informático vivo que nace en el sistema,
+se alimenta de datos, se corrompe si lo descuidas y evoluciona según cómo lo
+cuides. Estética digital/cyberpunk, inspirada mecánicamente en las mascotas
+virtuales de bolsillo de los 90: cuida, entrena, combate y descubre
 14 criaturas en un árbol evolutivo de 6 etapas.
 
 - **Núcleo** en Rust `no_std` (`crates/vpet-core`), determinista y sin E/S.
@@ -41,6 +45,6 @@ con el CI en verde, y los revisa y acepta el autor.
 Puedes usar, estudiar, modificar y redistribuir este proyecto libremente,
 siempre que tu versión siga siendo libre bajo la misma licencia, publiques su
 código (también si la ofreces como servicio web), **mantengas la atribución**
-"Basado en V-Pet, de Luis Segura Chillaron" y marques tus cambios como tales.
+"Basado en Bichos, de Luis Segura Chillaron" y marques tus cambios como tales.
 
 Copyright © 2026 Luis Segura Chillaron.

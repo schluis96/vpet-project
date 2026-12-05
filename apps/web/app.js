@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Luis Segura Chillaron. Términos adicionales de atribución en NOTICE.
 
-// V-Pet demo: frontend sin lógica de juego. Solo pinta RenderState, reenvía
+// Bichos (demo web): frontend sin lógica de juego. Solo pinta RenderState, reenvía
 // botones, avanza el reloj y presenta el Códice que calcula el core (wasm).
 
 // ============================================================== wasm bridge
