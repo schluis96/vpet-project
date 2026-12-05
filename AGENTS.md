@@ -31,6 +31,7 @@ crates/vpet-core/        # Lógica pura, #![no_std]  ← implementado
   tests/                 #   tests de integración (arnés en tests/common)
 crates/vpet-sprites/     # Sprites 32×32 4bpp, #![no_std] (src/generated.rs es GENERADO)
 tools/spritegen/         # PNG → generated.rs + assets/svg + apps/sprite-demo (std)
+tools/evolution-tree/    # Plantilla → docs/art/arbol-evolutivo.html (GENERADO, make evolution-tree)
 assets/palette.hex       # Paleta de 16 colores (formato Lospec; índice 0 = transparente)
 assets/sprites/<especie>/<pose>.png   # FUENTE del arte (32×32)
 assets/svg/              # GENERADO: SVG escalables
@@ -81,6 +82,7 @@ ejecuta en el contenedor definido en `docker/rust.Dockerfile` y
 | `make sprites-check` | Falla si lo generado no está al día (incluido en `ci`) |
 | `make web` | Compila `vpet-wasm` y genera `apps/web/vpet_wasm.js` |
 | `make serve` | Sirve `apps/web` en http://localhost:8080 (busybox en Docker) |
+| `make evolution-tree` | Regenera el árbol ilustrado `docs/art/arbol-evolutivo.html` desde el WASM |
 | `make fmt` | Formatea |
 | `make shell` | Shell efímera en el contenedor |
 | `make up` / `make exec` / `make down` | Contenedor persistente al que conectarse |

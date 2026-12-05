@@ -2,7 +2,7 @@
 COMPOSE ?= docker compose
 RUN     := $(COMPOSE) run --rm rust
 
-.PHONY: build-image test nostd lint fmt ci shell up down exec sprites sprites-check web serve
+.PHONY: build-image test nostd lint fmt ci shell up down exec sprites sprites-check web serve evolution-tree
 
 build-image: ## Construye la imagen de desarrollo
 	$(COMPOSE) build rust
@@ -39,6 +39,10 @@ serve: web ## Sirve apps/web en http://localhost:8080
 	@echo "http://localhost:8080"
 
 ci: sprites-check test nostd lint ## Todo lo que debe pasar antes de integrar
+
+evolution-tree: web ## Genera docs/art/arbol-evolutivo.html (sprites + reglas del core)
+	docker build -q -f tools/evolution-tree/Dockerfile -t vpet-evolution-tree .
+	docker run --rm -v "$(CURDIR):/workspace" vpet-evolution-tree
 
 shell: ## Shell interactiva efímera en el contenedor
 	$(RUN) bash

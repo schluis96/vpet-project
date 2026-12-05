@@ -75,6 +75,10 @@ forma cabezona de extremidades cortas; **Core** consolida anatomía y función I
 **Alpha** desarrolla maquinaria y volumen; **Apex** alcanza siluetas dracónicas
 o mitológicas complejas.
 
+Árbol ilustrado con los sprites de juego, la descripción de cada nivel y los
+requisitos de todas las rutas: [`docs/art/arbol-evolutivo.html`](art/arbol-evolutivo.html)
+(generado con `make evolution-tree` a partir de `vpet_static`).
+
 ```mermaid
 graph LR
   Bit0 -->|10 min o compilar con B| Glint
