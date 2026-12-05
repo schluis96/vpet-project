@@ -37,7 +37,7 @@ assets/svg/              # GENERADO: SVG escalables
 apps/sprite-demo/        # GENERADO: demo HTML de los sprites
 crates/vpet-wasm/        # Puente wasm: exportaciones C-ABI + JSON (sin wasm-bindgen)
 apps/web/                # PWA/demo: index.html, style.css, app.js (vpet_wasm.js es GENERADO)
-.github/                 # CI (make ci) y CODEOWNERS
+.github/                 # CI (make ci), despliegue a Pages (pages.yml) y CODEOWNERS
 LICENSE, LICENSE-ASSETS, NOTICE   # AGPL-3.0-or-later + CC BY-SA 4.0 + atribución
 docker/, compose.yaml, Makefile   # toolchain dockerizado
 ```
