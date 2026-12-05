@@ -1,0 +1,30 @@
+services:
+  rust:
+    build:
+      context: .
+      dockerfile: docker/rust.Dockerfile
+    image: vpet-rust-dev:1.100.1
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+      # Cachés en volúmenes con nombre: rápidas y fuera del repo.
+      - cargo-registry:/usr/local/cargo/registry
+      - cargo-git:/usr/local/cargo/git
+      - cargo-target:/workspace/target
+    environment:
+      CARGO_TERM_COLOR: always
+    # Para `make up` + `make exec`: contenedor persistente al que conectarse.
+    command: sleep infinity
+
+  web:
+    image: busybox:1.36
+    command: httpd -f -p 8080 -h /srv
+    volumes:
+      - ./apps/web:/srv:ro
+    ports:
+      - "8080:8080"
+
+volumes:
+  cargo-registry:
+  cargo-git:
+  cargo-target:

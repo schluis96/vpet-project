@@ -1,0 +1,20 @@
+[package]
+name = "vpet-core"
+description = "Lógica de juego no_std del V-Pet (sin E/S, sin reloj, sin alloc)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[features]
+default = []
+# Deriva Serialize/Deserialize en el estado y en RenderState (sin std).
+serde = ["dep:serde"]
+# Modo debug: Game::debug(DebugCommand) y Game::debug_info(). Solo desarrollo.
+debug = []
+
+[dependencies]
+serde = { workspace = true, optional = true }
+
+[dev-dependencies]
+serde_json = "1"

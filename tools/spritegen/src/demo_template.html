@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V-Pet Sprites</title>
+<!-- @generated por tools/spritegen. NO EDITAR: ejecuta `make sprites`.
+     V-Pet © 2026 Luis Segura Chillaron. Arte CC BY-SA 4.0; ver NOTICE. -->
+<style>
+  :root {
+    --bg: #07080f; --panel: #10131f; --line: #232a45; --text: #c9d4f2;
+    --muted: #6f7ba3; --cyan: #00e5ff; --magenta: #ff2bd6; --amber: #ffb000;
+    --screen: #1b2038;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 14px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { margin: 0 0 4px; font-size: 20px; letter-spacing: .08em; color: var(--cyan);
+       text-shadow: 0 0 12px rgba(0,229,255,.5); }
+  h2 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+       margin: 32px 0 12px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  .top { display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-start; }
+
+  /* Dispositivo */
+  .device {
+    background: linear-gradient(160deg, #1a1f36, #0d1020); border: 1px solid var(--line);
+    border-radius: 28px 28px 48px 48px; padding: 24px 24px 28px;
+    box-shadow: 0 0 40px rgba(0,229,255,.08), inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .bezel { background: #05060b; padding: 12px; border-radius: 10px; border: 1px solid #000; }
+  canvas#screen {
+    display: block; width: 384px; height: 384px; max-width: 100%; aspect-ratio: 1;
+    image-rendering: pixelated; image-rendering: crisp-edges;
+  }
+  .buttons { display: flex; justify-content: center; gap: 28px; margin-top: 22px; }
+  .btn {
+    width: 54px; height: 54px; border-radius: 50%; border: 1px solid #000; cursor: pointer;
+    font: inherit; font-weight: 700; color: #05060b;
+    box-shadow: 0 4px 0 rgba(0,0,0,.5), 0 0 14px currentColor;
+  }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.5); }
+  .btn.a { background: var(--cyan); color: #003a44; }
+  .btn.b { background: var(--magenta); color: #3d0033; }
+  .btn.c { background: var(--amber); color: #3d2a00; }
+  .legend { text-align: center; color: var(--muted); font-size: 12px; margin-top: 10px; }
+
+  /* Panel */
+  .panel { flex: 1; min-width: 260px; }
+  .readout { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .readout div { display: flex; justify-content: space-between; gap: 12px; }
+  .readout b { color: var(--cyan); font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .chip {
+    background: var(--panel); border: 1px solid var(--line); color: var(--text);
+    border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 12px; cursor: pointer;
+  }
+  .chip[aria-pressed="true"] { border-color: var(--cyan); color: var(--cyan); }
+  label.scale { display: flex; gap: 10px; align-items: center; margin-top: 14px; color: var(--muted); }
+
+  /* Galería */
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+  .svgbox { background: var(--screen); border-radius: 4px;
+    background-image: linear-gradient(45deg,#20264a 25%,transparent 25%,transparent 75%,#20264a 75%),
+                      linear-gradient(45deg,#20264a 25%,transparent 25%,transparent 75%,#20264a 75%);
+    background-size: 16px 16px; background-position: 0 0, 8px 8px; }
+  .svgbox svg { display: block; width: 100%; height: auto; }
+  figcaption { font-size: 12px; color: var(--muted); margin-top: 6px; text-align: center; }
+
+  .palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+  .sw { display: flex; align-items: center; gap: 8px; background: var(--panel);
+        border: 1px solid var(--line); border-radius: 6px; padding: 6px; font-size: 12px; }
+  .sw i { width: 22px; height: 22px; border-radius: 3px; border: 1px solid #000; flex: none; }
+  .sw i.t { background: repeating-conic-gradient(#333 0 25%, #111 0 50%) 0 0/8px 8px; }
+  @media (max-width: 480px) { canvas#screen { width: 256px; height: 256px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>V-PET // SPRITES</h1>
+  <p class="sub">Vista previa generada desde <code>assets/sprites/*.png</code>. Pantalla 128×128 simulada con sprites ×2, igual que la TFT.</p>
+
+  <div class="top">
+    <div class="device">
+      <div class="bezel"><canvas id="screen" width="128" height="128"></canvas></div>
+      <div class="buttons">
+        <button class="btn a" id="ba" title="Siguiente especie">A</button>
+        <button class="btn b" id="bb" title="Siguiente pose">B</button>
+        <button class="btn c" id="bc" title="Pausar animación">C</button>
+      </div>
+      <div class="legend">A especie · B pose · C animación</div>
+    </div>
+
+    <div class="panel">
+      <div class="readout">
+        <div><span>Especie</span><b id="r-species"></b></div>
+        <div><span>Etapa</span><b id="r-stage"></b></div>
+        <div><span>Pose</span><b id="r-pose"></b></div>
+        <div><span>Animación idle</span><b id="r-anim"></b></div>
+      </div>
+      <div class="chips" id="species-chips"></div>
+      <div class="chips" id="pose-chips"></div>
+      <label class="scale">Escala del sprite
+        <select id="scale"><option value="1">×1</option><option value="2" selected>×2</option><option value="3">×3</option></select>
+      </label>
+    </div>
+  </div>
+
+  <h2>Galería SVG (escalable)</h2>
+  <div class="gallery">
+<!--__SVGS__-->
+  </div>
+
+  <h2>Paleta (16 colores · 0 = transparente)</h2>
+  <div class="palette" id="palette"></div>
+</main>
+<script>
+const DATA = /*__DATA__*/;
+const POSES = ["idle0", "idle1", "happy", "refuse", "sleep", "attack"];
+const ctx = document.getElementById("screen").getContext("2d");
+const state = { s: 0, pose: "idle0", anim: true, tick: 0, scale: 2 };
+
+function current() {
+  const sp = DATA.species[state.s];
+  let pose = state.pose;
+  if (pose === "idle0" && state.anim && state.tick % 2 === 1 && sp.poses.idle1) pose = "idle1";
+  return { sp, pose: sp.poses[pose] ? pose : "idle0" };
+}
+
+function draw() {
+  const { sp, pose } = current();
+  // Fondo = índice SCREEN_BG (2); scanlines con el siguiente tono más claro.
+  ctx.fillStyle = DATA.palette[2];
+  ctx.fillRect(0, 0, 128, 128);
+  ctx.fillStyle = "rgba(46,58,102,.35)";
+  for (let y = 0; y < 128; y += 4) ctx.fillRect(0, y, 128, 1);
+  // Suelo
+  ctx.fillStyle = DATA.palette[3];
+  ctx.fillRect(8, 104, 112, 1);
+  const k = state.scale, px = sp.poses[pose];
+  const ox = Math.floor((128 - 32 * k) / 2), oy = 104 - 32 * k;
+  for (let i = 0; i < 1024; i++) {
+    const c = parseInt(px[i], 16);
+    if (!c) continue;
+    ctx.fillStyle = DATA.palette[c];
+    ctx.fillRect(ox + (i % 32) * k, oy + Math.floor(i / 32) * k, k, k);
+  }
+  document.getElementById("r-species").textContent = sp.name;
+  document.getElementById("r-stage").textContent = sp.stage;
+  document.getElementById("r-pose").textContent = pose + (sp.poses[state.pose] ? "" : " (fallback)");
+  document.getElementById("r-anim").textContent = state.anim ? "ON" : "PAUSA";
+  document.querySelectorAll("#species-chips .chip").forEach((b, i) => b.setAttribute("aria-pressed", i === state.s));
+  document.querySelectorAll("#pose-chips .chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === state.pose));
+}
+
+function chips(id, items, onClick) {
+  const el = document.getElementById(id);
+  items.forEach((label, i) => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.textContent = label; b.dataset.p = label;
+    b.onclick = () => { onClick(i, label); draw(); };
+    el.appendChild(b);
+  });
+}
+chips("species-chips", DATA.species.map(s => s.name), i => { state.s = i; });
+chips("pose-chips", POSES, (_, p) => { state.pose = p; });
+
+document.getElementById("ba").onclick = () => { state.s = (state.s + 1) % DATA.species.length; draw(); };
+document.getElementById("bb").onclick = () => { state.pose = POSES[(POSES.indexOf(state.pose) + 1) % POSES.length]; draw(); };
+document.getElementById("bc").onclick = () => { state.anim = !state.anim; draw(); };
+document.getElementById("scale").onchange = e => { state.scale = +e.target.value; draw(); };
+document.addEventListener("keydown", e => {
+  const id = { a: "ba", b: "bb", c: "bc" }[e.key.toLowerCase()];
+  if (id) document.getElementById(id).click();
+});
+
+const pal = document.getElementById("palette");
+DATA.palette.forEach((c, i) => {
+  const d = document.createElement("div"); d.className = "sw";
+  d.innerHTML = `<i class="${i ? "" : "t"}" style="${i ? "background:" + c : ""}"></i>${i.toString(16)} · ${i ? c : "transp."}`;
+  pal.appendChild(d);
+});
+
+setInterval(() => { if (state.anim) { state.tick++; draw(); } }, 500);
+draw();
+</script>
+</body>
+</html>

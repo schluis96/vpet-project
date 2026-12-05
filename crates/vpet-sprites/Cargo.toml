@@ -1,0 +1,10 @@
+[package]
+name = "vpet-sprites"
+description = "Sprites 32x32 (4 bpp, paleta de 16 colores) generados desde assets/sprites. no_std."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+vpet-core = { workspace = true }

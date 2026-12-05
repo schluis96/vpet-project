@@ -1,0 +1,45 @@
+V-Pet
+Copyright (C) 2026 Luis Segura Chillaron (https://github.com/schluis96)
+Proyecto original: https://github.com/schluis96/vpet-project
+
+======================================================================
+LICENCIAS
+======================================================================
+
+* Código fuente (crates/, tools/, apps/, scripts y configuración de build):
+  GNU Affero General Public License v3.0 o posterior (AGPL-3.0-or-later),
+  con los TÉRMINOS ADICIONALES de este archivo. Texto completo en LICENSE.
+
+* Arte y documentación (assets/, docs/, sprites y paletas, incluidos los
+  archivos generados a partir de ellos): Creative Commons
+  Atribución-CompartirIgual 4.0 Internacional (CC BY-SA 4.0).
+  Texto completo en LICENSE-ASSETS.
+  Atribución requerida: "V-Pet por Luis Segura Chillaron
+  (https://github.com/schluis96/vpet-project)".
+
+======================================================================
+TÉRMINOS ADICIONALES (AGPL-3.0, sección 7)
+======================================================================
+
+Conforme a la sección 7 de la AGPL-3.0, se añaden estos términos al código
+fuente de este proyecto:
+
+a) Atribución (sección 7.b). Toda copia, fork o versión modificada debe
+   conservar intactos este archivo NOTICE, los avisos de copyright de los
+   archivos fuente y la siguiente atribución del autor:
+
+       Basado en V-Pet, de Luis Segura Chillaron
+       (https://github.com/schluis96/vpet-project)
+
+   Si la obra tiene una interfaz de usuario que muestre "Avisos Legales
+   Apropiados" (pantalla de créditos, "Acerca de", pie de página o similar),
+   dicha atribución debe mostrarse ahí de forma visible.
+
+b) Origen (sección 7.c). Las versiones modificadas deben indicarse
+   razonablemente como distintas del original (por ejemplo, con otro nombre
+   o una nota "versión modificada de V-Pet") y no deben presentarse como la
+   obra original ni atribuir su autoría a otra persona.
+
+c) Nombres (sección 7.e). La licencia no concede derecho a usar el nombre
+   del autor para promocionar obras derivadas sin su permiso, más allá de la
+   atribución exigida en (a).

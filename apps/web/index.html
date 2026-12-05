@@ -1,0 +1,118 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later
+     Copyright (C) 2026 Luis Segura Chillaron. Ver NOTICE. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V-Pet Demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header class="head">
+    <h1>V-PET <span>// DEMO</span></h1>
+    <p>Núcleo Rust compilado a WebAssembly. Teclas: <kbd>A</kbd> navegar · <kbd>S</kbd> confirmar · <kbd>D</kbd> volver.</p>
+  </header>
+
+  <section class="top">
+    <!-- Dispositivo -->
+    <div class="device">
+      <div class="bezel"><canvas id="screen" width="128" height="128"></canvas></div>
+      <div class="buttons">
+        <button class="btn a" data-btn="0" aria-label="Botón A: navegar">A</button>
+        <button class="btn b" data-btn="1" aria-label="Botón B: confirmar">B</button>
+        <button class="btn c" data-btn="2" aria-label="Botón C: volver">C</button>
+      </div>
+      <div class="legend">A navegar · B confirmar · C volver</div>
+    </div>
+
+    <!-- Paneles -->
+    <div class="side">
+      <div class="card clock">
+        <div class="clock-row">
+          <div><div class="label">Reloj simulado</div><div class="big" id="clock">--:--</div><div class="muted" id="clock-day"></div></div>
+          <div class="speeds" id="speeds">
+            <button data-speed="0">⏸</button><button data-speed="1">×1</button><button data-speed="60">×60</button>
+            <button data-speed="600">×600</button><button data-speed="3600">×3600</button>
+          </div>
+        </div>
+        <div class="row gap">
+          <button data-skip="600">+10 min</button><button data-skip="3600">+1 h</button>
+          <button data-skip="28800">+8 h</button><button id="to-noon">Ir a las 12:00</button>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button role="tab" data-tab="state" aria-selected="true">Estado</button>
+        <button role="tab" data-tab="scenarios">Escenarios</button>
+        <button role="tab" data-tab="debug">Debug</button>
+      </div>
+
+      <div class="card tab-panel" data-panel="state">
+        <dl class="stats" id="stats"></dl>
+        <h3>Próxima evolución</h3>
+        <div id="next-evo" class="next-evo"></div>
+      </div>
+
+      <div class="card tab-panel" data-panel="scenarios" hidden>
+        <p class="muted">Coloca a la criatura justo antes de una evolución (a mediodía, 1 min antes de su ventana). Usa ×60 para verla ocurrir.</p>
+        <div id="scenarios"></div>
+      </div>
+
+      <div class="card tab-panel" data-panel="debug" hidden>
+        <div class="dbg-grid">
+          <label>Especie <select id="dbg-species"></select></label>
+          <button data-dbg="species">Saltar</button>
+          <label>Energía <input type="range" min="0" max="4" id="dbg-energy"></label><span id="dbg-energy-v"></span>
+          <label>Estabilidad <input type="range" min="0" max="4" id="dbg-stability"></label><span id="dbg-stability-v"></span>
+          <label>Caché <input type="range" min="0" max="4" id="dbg-cache"></label><span id="dbg-cache-v"></span>
+          <label>Errores (etapa) <input type="number" min="0" max="255" id="dbg-mistakes"></label>
+          <button data-dbg="mistakes">Fijar</button>
+          <label>Entrenos (etapa) <input type="number" min="0" max="999" id="dbg-trainings"></label>
+          <button data-dbg="trainings">Fijar</button>
+          <label>Combates / victorias <span class="pair"><input type="number" min="0" id="dbg-battles"><input type="number" min="0" id="dbg-wins"></span></label>
+          <button data-dbg="record">Fijar</button>
+          <label>Edad de etapa (h) <input type="number" min="0" step="0.25" id="dbg-age"></label>
+          <button data-dbg="age">Fijar</button>
+        </div>
+        <div class="row gap wrap">
+          <button data-dbg="evolve">Evolucionar ya</button>
+          <button data-dbg="unlock">Reabrir ventana</button>
+          <button data-dbg="infect">Infectar</button>
+          <button data-dbg="cure">Curar</button>
+          <button data-dbg="kill">Matar</button>
+          <button data-dbg="reboot">Reiniciar vida</button>
+          <button data-dbg="codex-all">Desbloquear códice</button>
+          <button data-dbg="codex-reset">Vaciar códice</button>
+          <button data-dbg="new" class="danger">Nueva partida</button>
+        </div>
+        <h3>Estado interno</h3>
+        <dl class="stats" id="dbg-info"></dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="codex">
+    <div class="codex-head">
+      <h2>Códice</h2>
+      <div class="progress"><div id="codex-bar"></div></div>
+      <span id="codex-count" class="muted"></span>
+    </div>
+    <div class="codex-body">
+      <div class="tree-wrap"><div class="tree" id="tree"><svg id="tree-lines"></svg></div></div>
+      <aside class="card detail" id="detail"></aside>
+    </div>
+  </section>
+  <footer class="credits">
+    <b>V-Pet</b> © 2026 Luis Segura Chillaron ·
+    <a href="https://github.com/schluis96/vpet-project">código fuente</a> ·
+    código <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL-3.0-or-later</a>,
+    arte <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+  </footer>
+</main>
+<div id="error" class="error" hidden></div>
+<script src="vpet_wasm.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

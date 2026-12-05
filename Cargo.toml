@@ -1,0 +1,18 @@
+[workspace]
+resolver = "2"
+members = ["crates/vpet-core", "crates/vpet-sprites", "crates/vpet-wasm", "tools/spritegen"]
+
+[workspace.package]
+edition = "2021"
+version = "0.1.0"
+license = "AGPL-3.0-or-later"
+rust-version = "1.80"
+
+[workspace.dependencies]
+vpet-core = { path = "crates/vpet-core" }
+vpet-sprites = { path = "crates/vpet-sprites" }
+serde = { version = "1", default-features = false, features = ["derive"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
