@@ -4,9 +4,15 @@ Guía para agentes (y humanos) que trabajen en este repositorio.
 
 ## Proyecto
 
-Mascota virtual (V-Pet) de estética digital/cyberpunk, inspirada mecánicamente
-en las mascotas virtuales de bolsillo de los 90. Diseño completo en
+**Bichos**: mascota virtual de estética digital/cyberpunk donde cada criatura
+es un *bug* (bicho = fallo informático) vivo. Inspirada mecánicamente en las
+mascotas virtuales de bolsillo de los 90. Diseño completo en
 [`docs/GDD.md`](docs/GDD.md).
+
+**Nombre:** en todo texto visible (UI, docs, avisos legales) el proyecto se
+llama **Bichos**. Los identificadores técnicos heredados (`vpet-*`, `vpet_*`,
+la clave de guardado `vpet-demo-v1`, el repo `vpet-project`) se mantienen de
+momento para no romper ramas ni partidas guardadas.
 
 - **Fase 1:** PWA (Rust → WebAssembly + Canvas).
 - **Fase 2:** ESP32 con TFT color 128×128 y 3 botones físicos.

@@ -1,6 +1,6 @@
 [package]
 name = "vpet-core"
-description = "Lógica de juego no_std del V-Pet (sin E/S, sin reloj, sin alloc)."
+description = "Lógica de juego no_std de Bichos (sin E/S, sin reloj, sin alloc)."
 version.workspace = true
 edition.workspace = true
 license.workspace = true
