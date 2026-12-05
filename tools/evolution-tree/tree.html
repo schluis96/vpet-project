@@ -1,0 +1,239 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Copyright (C) 2026 Luis Segura Chillaron. Términos adicionales de atribución en NOTICE. -->
+<!-- Plantilla de tools/evolution-tree. docs/art/arbol-evolutivo.html es GENERADO (make evolution-tree). -->
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Árbol evolutivo V-Pet</title>
+<style>
+:root {
+  --bg:#f4f6fb; --fg:#151a2b; --muted:#59627a; --border:#c9cfdc; --card:#ffffff; --sprite-bg:#1b2038;
+  --protocol:#0077a8; --firewall:#a35a00; --glitch:#8a1a8f; --accent:#0077a8; --radius:10px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg:#0b0d17; --fg:#e8f1ff; --muted:#8a9bc4; --border:#2e3a66; --card:#141932; --sprite-bg:#1b2038;
+  --protocol:#00e5ff; --firewall:#ffb000; --glitch:#ff2bd6; --accent:#00e5ff; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg:#0b0d17; --fg:#e8f1ff; --muted:#8a9bc4; --border:#2e3a66; --card:#141932; --sprite-bg:#1b2038;
+  --protocol:#00e5ff; --firewall:#ffb000; --glitch:#ff2bd6; --accent:#00e5ff; color-scheme: dark;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui, sans-serif; }
+main { max-width:1100px; margin:0 auto; padding:24px 16px 40px; }
+h1 { font-size:26px; margin:0 0 4px; letter-spacing:.02em; }
+h2 { font-size:18px; margin:32px 0 12px; }
+.lead { color:var(--muted); margin:0 0 20px; max-width:70ch; }
+.toolbar { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:12px; }
+.toolbar select, .toolbar button { font:inherit; color:inherit; background:var(--card); border:1px solid var(--border); border-radius:8px; padding:6px 10px; }
+.toolbar label { display:flex; gap:8px; align-items:center; }
+.chart { position:relative; }
+.links { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
+.links path { fill:none; stroke:var(--border); stroke-width:1.5; }
+.links path.active { stroke:var(--accent); stroke-width:3; }
+.links path.dim { opacity:.25; }
+.links text { fill:var(--fg); font-size:11px; font-weight:600; paint-order:stroke; stroke:var(--bg); stroke-width:4px; stroke-linejoin:round; }
+.stage { position:relative; display:grid; grid-template-columns:minmax(0,220px) 1fr; gap:16px; align-items:center; padding:18px 0 46px; }
+.stage:last-child { padding-bottom:8px; }
+.stage-info { border-left:3px solid var(--accent); padding-left:12px; }
+.stage-info .lv { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; }
+.stage-info b { display:block; font-size:18px; }
+.stage-info b span { font-weight:400; color:var(--muted); font-size:14px; }
+.stage-info p { margin:4px 0; font-size:13px; }
+.stage-info .time { color:var(--muted); font-size:12px; }
+.nodes { display:flex; justify-content:space-around; gap:6px; flex-wrap:nowrap; }
+.node { width:18%; max-width:112px; min-width:0; padding:0; border:0; background:transparent; color:inherit; text-align:center; cursor:pointer; font:inherit; }
+.node canvas { display:block; width:100%; aspect-ratio:1; image-rendering:pixelated; background:var(--sprite-bg); border-radius:var(--radius); border:2px solid transparent; }
+.node[data-attr="Protocol"] canvas { border-color:color-mix(in srgb, var(--protocol) 55%, transparent); }
+.node[data-attr="Firewall"] canvas { border-color:color-mix(in srgb, var(--firewall) 55%, transparent); }
+.node[data-attr="Glitch"] canvas { border-color:color-mix(in srgb, var(--glitch) 55%, transparent); }
+.node[aria-pressed="true"] canvas { box-shadow:0 0 0 3px var(--accent); }
+.node.dim { opacity:.35; }
+.node strong { display:block; font-size:13px; margin-top:4px; overflow-wrap:anywhere; }
+.node small { display:block; font-size:11px; font-weight:600; }
+.node[data-attr="Protocol"] small { color:var(--protocol); }
+.node[data-attr="Firewall"] small { color:var(--firewall); }
+.node[data-attr="Glitch"] small { color:var(--glitch); }
+.detail { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px; margin-top:20px; display:grid; grid-template-columns:96px 1fr; gap:16px; align-items:start; }
+.detail[hidden] { display:none; }
+.detail canvas { width:96px; height:96px; image-rendering:pixelated; background:var(--sprite-bg); border-radius:8px; }
+.detail h3 { margin:0; font-size:17px; }
+.detail p { margin:4px 0; }
+.detail .stats { color:var(--muted); font-size:13px; }
+.routes { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:12px 24px; }
+.route { border-top:1px solid var(--border); padding-top:10px; }
+.route b { display:block; }
+.route span { color:var(--muted); font-size:13px; }
+.notes { color:var(--muted); font-size:13px; max-width:80ch; }
+footer { margin-top:32px; font-size:12px; color:var(--muted); }
+@media (max-width:640px) {
+  .stage { grid-template-columns:1fr; gap:10px; padding-bottom:40px; }
+  .node strong { font-size:11px; } .node small { font-size:10px; }
+  .detail { grid-template-columns:64px 1fr; } .detail canvas { width:64px; height:64px; }
+}
+</style>
+</head><body><main id="vpet-tree">
+  <h1>Árbol evolutivo</h1>
+  <p class="lead">Las 14 especies con su sprite de juego (32×32, paleta del proyecto), los seis niveles y todas las rutas de evolución. Todo se lee del core compilado: nombres de nivel, tiempos, umbrales y el orden de las reglas.</p>
+  <div class="toolbar">
+    <label>Especie <select id="species-filter"><option value="">Todas</option></select></label>
+    <label>Pose <select id="pose"></select></label>
+    <button id="reset-tree" type="button">Ver todo</button>
+  </div>
+  <div class="chart" aria-label="Árbol evolutivo completo de V-Pet"><svg class="links" aria-hidden="true"></svg><div id="stages"></div></div>
+  <div class="detail" id="detail" hidden><canvas width="32" height="32" id="detail-sprite"></canvas><div><h3 id="detail-name"></h3><p class="stats" id="detail-stats"></p><p id="detail-lore"></p></div></div>
+  <h2 id="routes-heading">Requisitos de todas las rutas</h2>
+  <div class="routes" id="routes" aria-live="polite"></div>
+  <h2>Cómo leer el árbol</h2>
+  <p class="notes">Los tiempos cuentan desde la entrada en cada nivel. Errores y entrenamientos son del nivel actual; combates y porcentaje de victorias se acumulan durante toda la vida. Entrenamiento alto: <b id="training-high"></b> éxitos. Para cada origen se aplica la primera regla que se cumple, en el orden numerado. En Core y Alpha, si termina la ventana sin cumplir ninguna regla, la evolución queda bloqueada. Solo se evoluciona despierto. Colores de atributo: Protocol cian, Firewall ámbar, Glitch magenta.</p>
+  <p class="notes" id="status" role="status"></p>
+  <footer>© 2026 Luis Segura Chillaron · Arte y documentación: CC BY-SA 4.0 · Código: AGPL-3.0-or-later. Términos adicionales de atribución en NOTICE.</footer>
+</main>
+<script>
+(() => {
+  'use strict';
+  const S = /* CORE_DATA */;
+  const root = document.getElementById('vpet-tree');
+  const $ = id => document.getElementById(id);
+  const poseNames = {idle0:'Reposo', idle1:'Reposo 2', happy:'Contento', refuse:'Rechazo', sleep:'Dormido', attack:'Ataque'};
+  let pose = 'idle0', selected = '';
+
+  // Pinta un sprite 32×32 (índices de paleta en hexadecimal; 0 = transparente).
+  function paint(canvas, name) {
+    const poses = S.sprites[name] || {};
+    const px = poses[pose] || poses.idle0;
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, 32, 32);
+    if (!px) return;
+    for (let i = 0; i < px.length; i++) {
+      const c = parseInt(px[i], 16);
+      if (!c) continue;
+      ctx.fillStyle = S.palette[c];
+      ctx.fillRect(i % 32, (i / 32) | 0, 1, 1);
+    }
+  }
+
+  const groups = [];
+  S.edges.forEach((edge, index) => {
+    let g = groups.find(g => g.from === edge.from && g.to === edge.to);
+    if (!g) { g = {from:edge.from, to:edge.to, edges:[], id:groups.length + 1}; groups.push(g); }
+    g.edges.push({...edge, index});
+  });
+  const stages = S.stages.map(st => ({...st, species:S.species.filter(s => s.stage === st.name)}));
+  const duration = s => s < 3600 ? `${s / 60} min` : `${s / 3600} h`;
+  function timing(stage) {
+    if (stage.evolve_min == null) return 'Nivel final: no evoluciona';
+    const time = stage.evolve_min === stage.evolve_max ? duration(stage.evolve_min) : `${duration(stage.evolve_min)}–${duration(stage.evolve_max)}`;
+    if (stage.name === 'Bit') return `Evoluciona a los ${time} o al completar la compilación con B`;
+    return `Evoluciona a las ${time}` + (stage.evolve_random ? ' (momento aleatorio)' : stage.evolve_min !== stage.evolve_max ? ' (comprobación cada minuto)' : '');
+  }
+  function requirements(e) {
+    if (e.from === 'Bit0') return 'Completar el tiempo o la compilación inicial';
+    if (e.unconditional) return 'En cualquier otro caso';
+    const r = e.req, parts = [];
+    if (r.min_mistakes > 0) parts.push(`≥ ${r.min_mistakes} errores`);
+    if (r.max_mistakes === 0) parts.push('0 errores');
+    else if (r.max_mistakes < 255) parts.push(`≤ ${r.max_mistakes} errores`);
+    if (r.max_training === 'None') parts.push('0 entrenamientos');
+    if (r.min_training === 'High') parts.push(`≥ ${S.training_high} entrenamientos`);
+    if (r.min_battles) parts.push(`≥ ${r.min_battles} combates`);
+    if (r.min_win_pct) parts.push(`≥ ${r.min_win_pct} % victorias`);
+    return parts.join(' + ') || 'Sin requisitos';
+  }
+
+  $('training-high').textContent = S.training_high;
+  for (const p of Object.keys(poseNames)) {
+    const o = document.createElement('option'); o.value = p; o.textContent = poseNames[p]; $('pose').append(o);
+  }
+  for (const s of S.species) {
+    const o = document.createElement('option'); o.value = s.name; o.textContent = s.name; $('species-filter').append(o);
+  }
+  for (const stage of stages) {
+    const section = document.createElement('section'); section.className = 'stage';
+    const info = document.createElement('div'); info.className = 'stage-info';
+    const lv = document.createElement('div'); lv.className = 'lv'; lv.textContent = `Nivel ${stage.level}`;
+    const b = document.createElement('b'); b.textContent = stage.name + ' ';
+    const t = document.createElement('span'); t.textContent = stage.title; b.append(t);
+    const d = document.createElement('p'); d.textContent = stage.description;
+    const tm = document.createElement('div'); tm.className = 'time'; tm.textContent = timing(stage);
+    info.append(lv, b, d, tm);
+    const nodes = document.createElement('div'); nodes.className = 'nodes';
+    for (const s of stage.species) {
+      const btn = document.createElement('button'); btn.className = 'node'; btn.type = 'button';
+      btn.dataset.species = s.name; btn.dataset.attr = s.attribute; btn.setAttribute('aria-pressed', 'false');
+      const cv = document.createElement('canvas'); cv.width = 32; cv.height = 32; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', `Sprite de ${s.name}`);
+      const n = document.createElement('strong'); n.textContent = s.name;
+      const a = document.createElement('small'); a.textContent = s.attribute;
+      btn.append(cv, n, a);
+      btn.addEventListener('click', () => select(selected === s.name ? '' : s.name));
+      nodes.append(btn);
+    }
+    section.append(info, nodes); $('stages').append(section);
+  }
+  const repaint = () => root.querySelectorAll('.node').forEach(n => paint(n.querySelector('canvas'), n.dataset.species));
+
+  function related(name) {
+    const set = new Set([name]);
+    groups.forEach(g => { if (g.from === name) set.add(g.to); if (g.to === name) set.add(g.from); });
+    return set;
+  }
+  function select(name) {
+    selected = name; $('species-filter').value = name;
+    const rel = name ? related(name) : null;
+    root.querySelectorAll('.node').forEach(n => {
+      n.setAttribute('aria-pressed', String(n.dataset.species === name));
+      n.classList.toggle('dim', !!rel && !rel.has(n.dataset.species));
+    });
+    const det = $('detail');
+    if (name) {
+      const s = S.species.find(s => s.name === name), st = stages.find(st => st.name === s.stage);
+      det.hidden = false; paint($('detail-sprite'), name);
+      $('detail-name').textContent = name;
+      $('detail-stats').textContent = `Nivel ${st.level} · ${st.name} (${st.title}) · ${s.attribute} · HP ${s.hp} · ATK ${s.atk} · SPD ${s.spd} · Peso ${s.weight}`;
+      $('detail-lore').textContent = s.lore;
+    } else det.hidden = true;
+    $('routes-heading').textContent = name ? `Rutas de ${name}` : 'Requisitos de todas las rutas';
+    $('routes').replaceChildren();
+    for (const g of groups.filter(g => !name || g.from === name || g.to === name)) {
+      const row = document.createElement('div'); row.className = 'route';
+      const h = document.createElement('b'); h.textContent = `${g.id}. ${g.from} → ${g.to}`;
+      const req = document.createElement('div'); req.textContent = g.edges.map(requirements).join(' — o bien — ');
+      const note = document.createElement('span');
+      const from = S.species.find(s => s.name === g.from), stage = stages.find(st => st.name === from.stage);
+      const earlier = groups.filter(o => o.from === g.from && o.edges[0].index < g.edges[0].index);
+      note.textContent = timing(stage) + (earlier.length ? `. Solo si antes no se cumple: ${earlier.map(e => e.to).join(', ')}.` : '. Primera opción de este origen.');
+      row.append(h, req, note); $('routes').append(row);
+    }
+    $('status').textContent = `${S.species.length} especies · ${S.stages.length} niveles · ${groups.length} rutas · ${S.edges.length} reglas del core`;
+    draw();
+  }
+  function draw() {
+    const chart = root.querySelector('.chart'), bounds = chart.getBoundingClientRect(), svg = root.querySelector('.links');
+    svg.replaceChildren();
+    const ns = 'http://www.w3.org/2000/svg';
+    groups.forEach(g => {
+      const from = root.querySelector(`[data-species="${g.from}"] canvas`).getBoundingClientRect();
+      const to = root.querySelector(`[data-species="${g.to}"] canvas`).getBoundingClientRect();
+      const x1 = from.x + from.width / 2 - bounds.x, y1 = from.bottom - bounds.y + 34;
+      const x2 = to.x + to.width / 2 - bounds.x, y2 = to.y - bounds.y - 4, mid = (y1 + y2) / 2;
+      const on = selected && (g.from === selected || g.to === selected);
+      const path = document.createElementNS(ns, 'path');
+      path.setAttribute('d', `M${x1},${y1} C${x1},${mid} ${x2},${mid} ${x2},${y2}`);
+      if (on) path.classList.add('active'); else if (selected) path.classList.add('dim');
+      svg.append(path);
+      if (!selected || on) {
+        const text = document.createElementNS(ns, 'text');
+        text.setAttribute('x', (x1 + x2) / 2 + 4); text.setAttribute('y', mid + 4); text.textContent = g.id; svg.append(text);
+      }
+    });
+  }
+  $('species-filter').addEventListener('change', e => select(e.target.value));
+  $('pose').addEventListener('change', e => { pose = e.target.value; repaint(); if (selected) paint($('detail-sprite'), selected); });
+  $('reset-tree').addEventListener('click', () => select(''));
+  new ResizeObserver(draw).observe(root.querySelector('.chart'));
+  repaint(); select('');
+})();
+</script>
+</body></html>

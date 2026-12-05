@@ -146,4 +146,18 @@ mod tests {
         assert_eq!(PALETTE_RGB888.len(), 16);
         assert_eq!(PALETTE_RGB565.len(), 16);
     }
+
+    #[test]
+    fn every_species_has_six_nonempty_poses_without_fallback() {
+        for species in Species::ALL {
+            assert!(has_art(species), "{species:?} sin arte");
+            for pose in Pose::ALL {
+                let sprite = sprite_exact(species, pose).expect("pose fuente ausente");
+                assert!(
+                    sprite.data.iter().any(|&byte| byte != 0),
+                    "{species:?} {pose:?} vacío"
+                );
+            }
+        }
+    }
 }

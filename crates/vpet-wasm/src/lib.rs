@@ -309,7 +309,18 @@ mod tests {
         assert_eq!(v["edges"].as_array().unwrap().len(), EDGE_COUNT);
         assert_eq!(v["palette"].as_array().unwrap().len(), 16);
         assert_eq!(v["sprites"]["Glint"]["idle0"].as_str().unwrap().len(), 1024);
-        assert!(v["sprites"].get("Vex").is_none());
+        for species in Species::ALL {
+            assert_eq!(v["species"][species.index() as usize]["has_art"], true);
+            for pose in Pose::ALL {
+                assert_eq!(
+                    v["sprites"][species.name()][pose.file_name()]
+                        .as_str()
+                        .unwrap()
+                        .len(),
+                    1024
+                );
+            }
+        }
         assert_eq!(v["stages"][2]["name"], "Proto");
         assert_eq!(v["stages"][2]["level"], 3);
         assert_eq!(v["stages"][2]["title"], "Prototipo");
