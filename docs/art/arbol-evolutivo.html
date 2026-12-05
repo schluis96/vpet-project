@@ -5,7 +5,7 @@
 <html lang="es"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Árbol evolutivo V-Pet</title>
+<title>Árbol evolutivo · Bichos</title>
 <style>
 :root {
   --bg:#f4f6fb; --fg:#151a2b; --muted:#59627a; --border:#c9cfdc; --card:#ffffff; --sprite-bg:#1b2038;
@@ -68,6 +68,7 @@ h2 { font-size:18px; margin:32px 0 12px; }
 .route span { color:var(--muted); font-size:13px; }
 .notes { color:var(--muted); font-size:13px; max-width:80ch; }
 footer { margin-top:32px; font-size:12px; color:var(--muted); }
+footer a { color:inherit; }
 @media (max-width:640px) {
   .stage { grid-template-columns:1fr; gap:10px; padding-bottom:40px; }
   .node strong { font-size:11px; } .node small { font-size:10px; }
@@ -75,21 +76,21 @@ footer { margin-top:32px; font-size:12px; color:var(--muted); }
 }
 </style>
 </head><body><main id="vpet-tree">
-  <h1>Árbol evolutivo</h1>
+  <h1>Bichos · Árbol evolutivo</h1>
   <p class="lead">Las 14 especies con su sprite de juego (32×32, paleta del proyecto), los seis niveles y todas las rutas de evolución. Todo se lee del core compilado: nombres de nivel, tiempos, umbrales y el orden de las reglas.</p>
   <div class="toolbar">
     <label>Especie <select id="species-filter"><option value="">Todas</option></select></label>
     <label>Pose <select id="pose"></select></label>
     <button id="reset-tree" type="button">Ver todo</button>
   </div>
-  <div class="chart" aria-label="Árbol evolutivo completo de V-Pet"><svg class="links" aria-hidden="true"></svg><div id="stages"></div></div>
+  <div class="chart" aria-label="Árbol evolutivo completo de Bichos"><svg class="links" aria-hidden="true"></svg><div id="stages"></div></div>
   <div class="detail" id="detail" hidden><canvas width="32" height="32" id="detail-sprite"></canvas><div><h3 id="detail-name"></h3><p class="stats" id="detail-stats"></p><p id="detail-lore"></p></div></div>
   <h2 id="routes-heading">Requisitos de todas las rutas</h2>
   <div class="routes" id="routes" aria-live="polite"></div>
   <h2>Cómo leer el árbol</h2>
   <p class="notes">Los tiempos cuentan desde la entrada en cada nivel. Errores y entrenamientos son del nivel actual; combates y porcentaje de victorias se acumulan durante toda la vida. Entrenamiento alto: <b id="training-high"></b> éxitos. Para cada origen se aplica la primera regla que se cumple, en el orden numerado. En Core y Alpha, si termina la ventana sin cumplir ninguna regla, la evolución queda bloqueada. Solo se evoluciona despierto. Colores de atributo: Protocol cian, Firewall ámbar, Glitch magenta.</p>
   <p class="notes" id="status" role="status"></p>
-  <footer>© 2026 Luis Segura Chillaron · Arte y documentación: CC BY-SA 4.0 · Código: AGPL-3.0-or-later. Términos adicionales de atribución en NOTICE.</footer>
+  <footer>© 2026 Luis Segura Chillaron · Arte y documentación: CC BY-SA 4.0 · Código: AGPL-3.0-or-later. Términos adicionales de atribución en NOTICE. · <a href="../">Demo jugable</a> · <a href="../sprites/">Sprites</a> · <a href="https://github.com/schluis96/vpet-project">Código fuente</a></footer>
 </main>
 <script>
 (() => {

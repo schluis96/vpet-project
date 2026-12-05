@@ -18,8 +18,13 @@ Diseño completo en [`docs/GDD.md`](docs/GDD.md). Guía de desarrollo en
 ## Probarlo
 
 **Demo online:** https://schluis96.github.io/vpet-project/ (se publica sola
-en cada cambio de `main`) · galería de sprites:
-https://schluis96.github.io/vpet-project/sprites/
+en cada cambio de `main`).
+
+| Página | URL |
+|--------|-----|
+| Demo jugable | https://schluis96.github.io/vpet-project/ |
+| Árbol evolutivo ilustrado | https://schluis96.github.io/vpet-project/arbol/ |
+| Galería de sprites | https://schluis96.github.io/vpet-project/sprites/ |
 
 En local:
 

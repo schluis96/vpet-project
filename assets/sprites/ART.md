@@ -1,4 +1,4 @@
-# Arte jugable de V-Pet
+# Arte jugable de Bichos
 
 © 2026 Luis Segura Chillaron · CC BY-SA 4.0 (ver NOTICE).
 
