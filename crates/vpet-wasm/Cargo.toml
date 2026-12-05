@@ -1,6 +1,6 @@
 [package]
 name = "vpet-wasm"
-description = "Puente WebAssembly del V-Pet: exportaciones C-ABI + JSON (sin wasm-bindgen)."
+description = "Puente WebAssembly de Bichos: exportaciones C-ABI + JSON (sin wasm-bindgen)."
 version.workspace = true
 edition.workspace = true
 license.workspace = true

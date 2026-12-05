@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Luis Segura Chillaron. Términos adicionales de atribución en NOTICE.
 
-//! spritegen: pipeline de sprites del V-Pet.
+//! spritegen: pipeline de sprites de Bichos.
 //!
 //! Fuente de verdad: `assets/palette.hex` (16 colores, formato .hex de
 //! Lospec; el índice 0 es transparente) y `assets/sprites/<especie>/<pose>.png`

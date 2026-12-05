@@ -3,7 +3,7 @@
 
 //! # vpet-core
 //!
-//! Lógica pura del V-Pet. `#![no_std]`, sin `alloc`, sin reloj ni E/S:
+//! Lógica pura de Bichos. `#![no_std]`, sin `alloc`, sin reloj ni E/S:
 //!
 //! * El tiempo entra **sólo** por [`Game::tick`] (segundos locales) y, para
 //!   animaciones del minijuego, por [`Game::frame`].
